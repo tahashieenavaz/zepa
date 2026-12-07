@@ -12,6 +12,10 @@ def to_list(obj: any):
     return [obj]
 
 
+def to_int(collection: list[str]) -> list[int]:
+    return list(map(lambda x: int(x), collection))
+
+
 def is_str(obj: any):
     return isinstance(obj, str)
 
@@ -29,7 +33,7 @@ def transform_identifier_list() -> list[str]:
 
 
 @cache
-def build_mappings():
+def build_static_mappings():
     import zepa.identifiers as zepa_identifiers
     import zepa.transforms as zepa_transforms
 
@@ -38,3 +42,15 @@ def build_mappings():
         for key in getattr(zepa_identifiers, identifier):
             transform_mappings[key] = getattr(zepa_transforms, identifier)
     return transform_mappings
+
+
+def first(collection):
+    return collection[0]
+
+
+def second(collection):
+    return collection[1]
+
+
+def split_once(string, character):
+    return string.split(character, 1)
