@@ -11,3 +11,13 @@ def to_list(obj: any):
 
 def is_str(obj: any):
     return isinstance(obj, str)
+
+
+def build_mappings():
+    import identifiers as zepa_identifiers
+    import transforms as zepa_transforms
+
+    transform_mappings = {}
+
+    for identifier in zepa_identifiers:
+        print(identifier)
