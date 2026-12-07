@@ -1,6 +1,10 @@
 from functools import cache
 
 
+def split(string, character, max_splits: int = None):
+    return string.split(character, max_splits)
+
+
 def is_list_or_tuple(obj):
     if isinstance(obj, list) or isinstance(obj, tuple):
         return True
@@ -53,4 +57,4 @@ def second(collection):
 
 
 def split_once(string, character):
-    return string.split(character, 1)
+    return split(string=string, character=character, max_splits=1)
