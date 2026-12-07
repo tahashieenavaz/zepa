@@ -1,3 +1,6 @@
+from functools import cache
+
+
 def is_list_or_tuple(obj):
     if isinstance(obj, list) or isinstance(obj, tuple):
         return True
@@ -13,11 +16,22 @@ def is_str(obj: any):
     return isinstance(obj, str)
 
 
+@cache
+def transform_identifier_list() -> list[str]:
+    import zepa.identifiers as zepa_identifiers
+
+    identifier_names = dir(zepa_identifiers)
+    filtered_names = filter(
+        lambda x: not x.startswith("__") or not x.endswith("__"),
+        identifier_names,
+    )
+    return list(filtered_names)
+
+
 def build_mappings():
-    import identifiers as zepa_identifiers
-    import transforms as zepa_transforms
+    import zepa.transforms as zepa_transforms
 
     transform_mappings = {}
-
-    for identifier in zepa_identifiers:
-        print(identifier)
+    for identifier in transform_identifier_list():
+        transform_mappings[identifier] = getattr(zepa_transforms, identifier)
+    return transform_mappings
