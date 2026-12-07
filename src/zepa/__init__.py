@@ -1,8 +1,8 @@
 from torchvision.transforms.v2._transform import Transform as TorchvisionTransform
 from torchvision.transforms.v2 import Compose
-from zepa.helpers import is_list_or_tuple, to_list
+from zepa.helpers import is_list_or_tuple, to_list, is_str
 
-ZepaTransformsType = str | list[list | TorchvisionTransform] | TorchvisionTransform
+ZepaTransformsType = str | TorchvisionTransform | list[list | TorchvisionTransform]
 
 
 def zepa(transforms: ZepaTransformsType):
@@ -11,7 +11,12 @@ def zepa(transforms: ZepaTransformsType):
 
     pipeline = []
 
-    for index, transform in enumerate(transforms):
-        pass
+    for transform in transforms:
+        if is_str(transform):
+            pipeline.append()
+        elif issubclass(transform, TorchvisionTransform):
+            pipeline.append(transform())
+        elif isinstance(transform, TorchvisionTransform):
+            pipeline.append(transform)
 
     return Compose(pipeline)

@@ -7,3 +7,7 @@ def is_list_or_tuple(obj):
 
 def to_list(obj: any):
     return [obj]
+
+
+def is_str(obj: any):
+    return isinstance(obj, str)
