@@ -28,10 +28,13 @@ def transform_identifier_list() -> list[str]:
     return list(filtered_names)
 
 
+@cache
 def build_mappings():
+    import zepa.identifiers as zepa_identifiers
     import zepa.transforms as zepa_transforms
 
     transform_mappings = {}
     for identifier in transform_identifier_list():
-        transform_mappings[identifier] = getattr(zepa_transforms, identifier)
+        for key in getattr(zepa_identifiers, identifier):
+            transform_mappings[key] = getattr(zepa_transforms, identifier)
     return transform_mappings
